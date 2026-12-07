@@ -2,10 +2,12 @@
 
 ## 1. Skład zespołu
 
-| Imię i nazwisko | Numer albumu | Zakres prac |
-|---|---|---|
-| _do uzupełnienia_ | | |
-| _do uzupełnienia_ | | |
+| Imię i nazwisko    | Numer albumu | Zakres prac                                                                                                               |
+|--------------------|--------------|---------------------------------------------------------------------------------------------------------------------------|
+| Krystian Tonderys  | 78611        | Wybór technologii i architektura rozwiązania, implementacja backendu, integracja aplikacji moblinej z API, testy backendu |
+| Bartłomiej Reszka  | 78236        | Testy funkcjonalne aplikacji mobilnej na emulatorze, uruchomienie testów i weyfikacja endpointów                          |
+| Rafał Dawidczyk    | 68909        | Przygotowanie testów i wyników, wykonanie i opisanie screenów.                                                            |
+
 
 ## 2. Zastosowane technologie
 
