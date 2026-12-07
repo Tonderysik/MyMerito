@@ -1,0 +1,88 @@
+@host = http://localhost:8080
+
+### Status serwera
+GET {{host}}/api/health
+
+### Lista – oceny
+GET {{host}}/api/grades
+
+### Pojedynczy rekord – oceny
+GET {{host}}/api/grades/1
+
+### Dodanie (201) – oceny
+POST {{host}}/api/grades
+Content-Type: application/json
+
+{"subject": "Sieci komputerowe", "grade": 4.0, "ects": 5, "semester": 1}
+
+### Edycja – oceny
+PUT {{host}}/api/grades/1
+Content-Type: application/json
+
+{"subject": "Sieci komputerowe", "grade": 4.0, "ects": 5, "semester": 1}
+
+### Usunięcie (204) – oceny
+DELETE {{host}}/api/grades/2
+
+### Lista – zajęcia
+GET {{host}}/api/schedule
+
+### Pojedynczy rekord – zajęcia
+GET {{host}}/api/schedule/1
+
+### Dodanie (201) – zajęcia
+POST {{host}}/api/schedule
+Content-Type: application/json
+
+{"startTime": "09:00", "endTime": "10:30", "title": "Seminarium", "room": "Sala 101", "lecturer": "dr Zielińska", "date": "2026-12-13"}
+
+### Edycja – zajęcia
+PUT {{host}}/api/schedule/1
+Content-Type: application/json
+
+{"startTime": "09:00", "endTime": "10:30", "title": "Seminarium", "room": "Sala 101", "lecturer": "dr Zielińska", "date": "2026-12-13"}
+
+### Usunięcie (204) – zajęcia
+DELETE {{host}}/api/schedule/2
+
+### Średnia ważona i suma ECTS
+GET {{host}}/api/grades/summary
+
+### BŁĄD 404 – brak oceny
+GET {{host}}/api/grades/9999
+
+### BŁĄD 404 – brak zajęć
+DELETE {{host}}/api/schedule/9999
+
+### BŁĄD 400 – id nie jest liczbą
+GET {{host}}/api/grades/abc
+
+### BŁĄD 400 – ocena 7.0
+POST {{host}}/api/grades
+Content-Type: application/json
+
+{"subject": "Sieci komputerowe", "grade": 7.0, "ects": 5, "semester": 1}
+
+### BŁĄD 400 – ujemne ECTS
+POST {{host}}/api/grades
+Content-Type: application/json
+
+{"subject": "Sieci komputerowe", "grade": 4.0, "ects": -3, "semester": 1}
+
+### BŁĄD 400 – pusty przedmiot
+PUT {{host}}/api/grades/1
+Content-Type: application/json
+
+{"subject": " ", "grade": 4.0, "ects": 5, "semester": 1}
+
+### BŁĄD 400 – zepsuty JSON
+POST {{host}}/api/grades
+Content-Type: application/json
+
+{"subject": "Test", "grade": 
+
+### BŁĄD 400 – zły format godziny
+POST {{host}}/api/schedule
+Content-Type: application/json
+
+{"startTime": "9.00", "endTime": "10:30", "title": "Seminarium", "room": "Sala 101", "lecturer": "dr Zielińska", "date": "2026-12-13"}
