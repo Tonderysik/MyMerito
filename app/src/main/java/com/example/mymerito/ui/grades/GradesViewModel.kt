@@ -13,6 +13,7 @@ import com.example.mymerito.data.repository.GradesRepository
 import com.example.mymerito.data.repository.RemoteGradesRepository
 import com.example.mymerito.ui.UiState
 import com.example.mymerito.ui.toUserMessage
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 data class GradesData(val grades: List<GradeDto>, val summary: GradeSummaryDto)
+
+fun formatAverage(average: Double): String = String.format(Locale.US, "%.2f", average)
 
 class GradesViewModel(private val repository: GradesRepository) : ViewModel() {
 

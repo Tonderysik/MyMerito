@@ -19,7 +19,7 @@ import com.example.mymerito.ui.grades.DeleteGradeDialog
 import com.example.mymerito.ui.grades.GradeFormDialog
 import com.example.mymerito.ui.grades.GradesData
 import com.example.mymerito.ui.grades.GradesViewModel
-import java.util.Locale
+import com.example.mymerito.ui.grades.formatAverage
 
 private const val NEW_GRADE = -1
 
@@ -94,7 +94,7 @@ fun GradesScreen(
 
 @Composable
 private fun GradesList(data: GradesData, onEdit: (GradeDto) -> Unit, onDelete: (GradeDto) -> Unit) {
-    val average = String.format(Locale.US, "%.2f", data.summary.average)
+    val average = formatAverage(data.summary.average)
     Text(
         "Średnia ważona: $average | Suma ECTS: ${data.summary.totalEcts}",
         style = MaterialTheme.typography.bodyMedium
