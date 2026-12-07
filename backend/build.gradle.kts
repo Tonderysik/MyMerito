@@ -29,9 +29,19 @@ dependencies {
     implementation("org.jetbrains.exposed:exposed-jdbc:$exposedVersion")
     implementation("com.h2database:h2:2.4.240")
     implementation("ch.qos.logback:logback-classic:1.6.8")
+    testImplementation("io.ktor:ktor-server-test-host:$ktorVersion")
+    testImplementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+    testImplementation(kotlin("test"))
 }
 
 // Baza danych powstaje w backend/data niezależnie od sposobu uruchomienia
 tasks.named<JavaExec>("run") {
     workingDir = projectDir
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "failed", "skipped")
+    }
 }
