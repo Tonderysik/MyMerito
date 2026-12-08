@@ -4,8 +4,8 @@
 
 | Imię i nazwisko    | Numer albumu | Zakres prac                                                                                                               |
 |--------------------|--------------|---------------------------------------------------------------------------------------------------------------------------|
-| Krystian Tonderys  | 78611        | Wybór technologii i architektura rozwiązania, implementacja backendu, integracja aplikacji moblinej z API, testy backendu |
-| Bartłomiej Reszka  | 78236        | Testy funkcjonalne aplikacji mobilnej na emulatorze, uruchomienie testów i weyfikacja endpointów                          |
+| Krystian Tonderys  | 78611        | Wybór technologii i architektura rozwiązania, implementacja backendu, integracja aplikacji mobilnej z API, testy backendu |
+| Bartłomiej Reszka  | 78236        | Testy funkcjonalne aplikacji mobilnej na emulatorze, uruchomienie testów i weryfikacja endpointów                         |
 | Rafał Dawidczyk    | 68909        | Przygotowanie testów i wyników, wykonanie i opisanie screenów.                                                            |
 
 
@@ -294,62 +294,44 @@ cd backend && ./gradlew clean test && cd ..
 ./gradlew connectedDebugAndroidTest   # wymaga włączonego emulatora
 ```
 
-## 8. Screeny do wykonania
+## 8. Screeny
 
 ### Backend i API
 
-[SCREEN: terminal z uruchomionym serwerem (`./gradlew run`)]
+![Uruchomiony serwer](screens/backend-start.png)
 
-[SCREEN: GET /api/health]
+![GET /api/health](screens/api-health.png)
 
-[SCREEN: GET /api/grades – lista ocen]
+![GET /api/grades – lista ocen](screens/api-grades.png)
 
-[SCREEN: POST /api/grades – odpowiedź 201]
+![GET /api/grades po dodaniu oceny](screens/api-grades-po-dodaniu.png)
 
-[SCREEN: PUT /api/grades/{id} – odpowiedź 200]
-
-[SCREEN: DELETE /api/grades/{id} – odpowiedź 204]
-
-[SCREEN: GET /api/grades/summary]
-
-[SCREEN: GET /api/schedule]
-
-[SCREEN: błąd 404]
-
-[SCREEN: błąd 400 – id „abc”]
-
-[SCREEN: błąd 400 – ocena 7.0]
-
-[SCREEN: błąd 400 – uszkodzony JSON]
+![GET /api/schedule](screens/api-schedule.png)
 
 ### Aplikacja
 
-[SCREEN: ekran logowania]
+![Ekran logowania](screens/ekran-logowania.png)
 
-[SCREEN: ekran główny]
+![Lista ocen ze średnią](screens/lista-ocen.png)
 
-[SCREEN: pytanie o dostęp do urządzeń w pobliżu]
+![Dialog „Nowa ocena”](screens/nowa-ocena.png)
 
-[SCREEN: lista ocen ze średnią]
+![Lista i średnia po dodaniu oceny](screens/lista-po-dodaniu.png)
 
-[SCREEN: dialog „Nowa ocena”]
+![Edycja oceny](screens/edycja-oceny.png)
 
-[SCREEN: dialog z błędami walidacji]
+![Plan zajęć](screens/plan-zajec.png)
 
-[SCREEN: lista i średnia po dodaniu oceny]
-
-[SCREEN: edycja oceny]
-
-[SCREEN: potwierdzenie usunięcia]
-
-[SCREEN: plan zajęć]
-
-[SCREEN: błąd połączenia z przyciskiem „Spróbuj ponownie” (zatrzymany backend)]
+![Błąd połączenia z przyciskiem „Spróbuj ponownie”](screens/blad-polaczenia.png)
 
 ### Testy
 
-[SCREEN: raport testów backendu – backend/build/reports/tests/test/index.html]
+![Testy backendu w terminalu, część 1](screens/testy-backend-1.png)
 
-[SCREEN: raport testów jednostkowych – app/build/reports/tests/testDebugUnitTest/index.html]
+![Testy backendu w terminalu, część 2](screens/testy-backend-2.png)
 
-[SCREEN: raport testów UI – app/build/reports/androidTests/connected/debug/index.html]
+![Raport testów jednostkowych](screens/testy-jednostkowe.png)
+
+![Raport testów UI](screens/testy-ui.png)
+
+![Raport testów UI, drugi zrzut](screens/testy-ui-2.png)
