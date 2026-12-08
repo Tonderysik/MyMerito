@@ -52,26 +52,7 @@
 
 ## 3. Architektura
 
-```mermaid
-flowchart TD
-    subgraph app["Aplikacja Android"]
-        UI["UI (Compose)<br/>GradesScreen, ScheduleScreen"]
-        VM["ViewModel<br/>StateFlow z UiState"]
-        REPO["Repository<br/>GradesRepository, ScheduleRepository"]
-        RF["Retrofit + OkHttp<br/>ApiService"]
-        UI -->|akcje użytkownika| VM
-        VM -->|UiState| UI
-        VM --> REPO --> RF
-    end
-    subgraph backend["Backend Ktor (port 8080)"]
-        API["REST API<br/>routes"]
-        BR["repository"]
-        EX["db (Exposed)"]
-        API --> BR --> EX
-    end
-    RF -->|HTTP / JSON| API
-    EX --> H2[("H2 – plik backend/data")]
-```
+![Diagram architektury](screens/architektura.png)
 
 ### Backend (`backend/`)
 
